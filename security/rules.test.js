@@ -212,3 +212,30 @@ test('an explicitly approved manager sees team records while invalid explicit ro
   });
   await assertFails(getDoc(job(client())));
 });
+
+test('Playbook is private to managers and admins, with a single persistent document', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    const db = context.firestore();
+    await setDoc(doc(db, '_crmAccess', 'manager@example.test'), { enabled: true, role: 'manager' });
+    await setDoc(doc(db, '_crmAccess', 'rep@example.test'), { enabled: true, role: 'sales' });
+  });
+  const ref = db => doc(db, 'crmPlaybook', 'main');
+  const data = { sections: [], updatedAt: '2026-11-30T00:00:00Z' };
+  await assertSucceeds(setDoc(ref(client()), data));
+  await assertSucceeds(getDoc(ref(client('manager@example.test'))));
+  await assertSucceeds(updateDoc(ref(client('manager@example.test')), { sections: [{ id: 'own-section', title: 'Private pricing' }] }));
+  await assertSucceeds(updateDoc(ref(client()), { sections: [] }));
+  assert.deepEqual((await getDoc(ref(client()))).data().sections, []);
+  for (const db of [env.unauthenticatedContext().firestore(), client('rep@example.test'), client('outsider@example.test')]) {
+    await assertFails(getDoc(ref(db)));
+    await assertFails(setDoc(ref(db), data));
+    await assertFails(updateDoc(ref(db), { sections: [] }));
+    await assertFails(deleteDoc(ref(db)));
+  }
+  await assertFails(setDoc(doc(client(), 'crmPlaybook', 'other'), data));
+  await assertFails(getDocs(collection(client(), 'crmPlaybook')));
+  await assertFails(deleteDoc(ref(client())));
+  await assertFails(updateDoc(ref(client()), { sections: 'not-a-list' }));
+  await assertFails(updateDoc(ref(client()), { unexpected: true }));
+  await assertFails(updateDoc(ref(client()), { sections: Array.from({ length: 101 }, () => ({})) }));
+});

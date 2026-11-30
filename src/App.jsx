@@ -4,6 +4,7 @@ import WorkGroup from './WorkGroup';
 import ReceiptsForecast from './ReceiptsForecast';
 import ClaimDates from './ClaimDates';
 import BackCost from './BackCost';
+import Playbook from './Playbook';
 import CalendarSyncNotice from './CalendarSyncNotice';
 import CRMWorkspace, { LostDealDialog, TaskReminderStrip } from './CRMWorkspace';
 import WebsiteEnquiry from './WebsiteEnquiry';
@@ -19,7 +20,7 @@ import {
   Plus, Phone, MapPin, DollarSign, PlusCircle, Trash2, X, FileText, 
   FileUp, Check, Zap, Eye, ExternalLink, Edit2, CheckCircle2, Clock, 
   ArrowLeft, ChevronRight, ChevronLeft, Briefcase, FileCheck, Layers, Calendar, 
-  Compass, Globe, Search, Share2, Tag, AlertTriangle, Archive, ArchiveRestore, ChevronDown, Mail
+  Compass, Globe, Search, Share2, Tag, AlertTriangle, Archive, ArchiveRestore, ChevronDown, Mail, BookOpen
 } from 'lucide-react';
 
 const FacebookIcon = ({ size = 16, color = '#2563eb' }) => (
@@ -735,13 +736,14 @@ export default function App() {
             </div>
           </header>
 
-          <div role="tablist" aria-label="Dashboard views" style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-            {[['jobs', 'Work Overview'], ['receipts', 'Receipts Forecast']].map(([key, label]) => (
+          <div role="tablist" aria-label="Dashboard views" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
+            {[['jobs', 'Work Overview'], ['receipts', 'Receipts Forecast'], ...(manages(access.role) ? [['playbook', 'Playbook']] : [])].map(([key, label]) => (
               <button key={key} type="button" role="tab" aria-selected={dashboardTab === key} onClick={() => setDashboardTab(key)}
-                style={{ padding: '12px 20px', borderRadius: '9px', border: '1px solid #0284c7', background: dashboardTab === key ? '#0284c7' : '#fff', color: dashboardTab === key ? '#fff' : '#0369a1', fontWeight: '800', cursor: 'pointer' }}>{label}</button>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', padding: '12px 20px', borderRadius: '9px', border: '1px solid #0284c7', background: dashboardTab === key ? '#0284c7' : '#fff', color: dashboardTab === key ? '#fff' : '#0369a1', fontWeight: '800', cursor: 'pointer' }}>{key === 'playbook' && <BookOpen size={17} />}{label}</button>
             ))}
           </div>
           {dashboardTab === 'receipts' && <ReceiptsForecast jobs={jobs} today={currentDate} onOpenJob={id => { setSelectedJobId(id); setActiveTab('claims'); }} />}
+          {dashboardTab === 'playbook' && <Playbook />}
           {dashboardTab === 'jobs' && <>
 
           {upcomingReminders.length > 0 && (
