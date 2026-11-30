@@ -31,6 +31,13 @@ export function filterPlaybook(sections, category, search) {
   });
 }
 
+function sectionVersion(section) {
+  return JSON.stringify(section, (_key, value) =>
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]))
+      : value);
+}
+
 export function changePlaybook(sections, action, now) {
   if (action.type === 'add') {
     if (sections.length >= 100) throw new Error('The Playbook supports up to 100 sections.');
@@ -45,7 +52,7 @@ export function changePlaybook(sections, action, now) {
     [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
     return next;
   }
-  if (JSON.stringify(sections[index]) !== JSON.stringify(action.expected)) {
+  if (sectionVersion(sections[index]) !== sectionVersion(action.expected)) {
     throw new Error('This section changed on another device. Cancel and reopen the editor to use the latest version.');
   }
   if (action.type === 'delete') return sections.filter(section => section.id !== action.id);

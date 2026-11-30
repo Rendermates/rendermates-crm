@@ -58,6 +58,26 @@ test('stale section updates or deletions cannot overwrite changes on another dev
   assert.throws(() => changePlaybook([], { type: 'delete', id: sections[0].id, expected: sections[0] }, later), /deleted/);
 });
 
+test('database map field order does not cause false conflicts on edits or deletion', () => {
+  const original = starterSections(now)[0];
+  const reorder = value => Array.isArray(value) ? value.map(reorder) :
+    value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().reverse().map(key => [key, reorder(value[key])])) : value;
+  const stored = reorder(original);
+  assert.notEqual(JSON.stringify(stored), JSON.stringify(original));
+  assert.deepEqual(stored, original);
+  const edited = changePlaybook([stored], { type: 'update', id: original.id, expected: original, patch: { title: 'Andy. Dunedin' } }, later);
+  assert.equal(edited[0].title, 'Andy. Dunedin');
+  assert.deepEqual(edited[0].rows, original.rows);
+  assert.deepEqual(changePlaybook([stored], { type: 'delete', id: original.id, expected: original }, later), []);
+  for (const changed of [
+    { ...stored, notes: 'Remote notes' },
+    { ...stored, rows: stored.rows.map((row, index) => index ? row : { ...row, targetRate: 90 }) },
+    { ...stored, rows: [...stored.rows].reverse() }
+  ]) {
+    assert.throws(() => changePlaybook([changed], { type: 'update', id: original.id, expected: original, patch: { title: 'Stale' } }, later), /another device/);
+  }
+});
+
 test('rows accept blank or zero rates and reject invalid or negative numbers', () => {
   const row = starterSections(now)[0].rows[0];
   assert.ok(validPlaybookRow({ ...row, targetRate: '0', competitorRate: '123.45' }));
