@@ -111,6 +111,14 @@ service cloud.firestore {
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['jobId', 'createdBy', 'createdAt']);
       allow delete: if manager();
     }
+    match /crmPlaybook/{playbookId} {
+      allow get: if manager() && playbookId == 'main';
+      allow create, update: if manager() && playbookId == 'main'
+        && request.resource.data.keys().hasOnly(['sections', 'updatedAt'])
+        && request.resource.data.sections is list && request.resource.data.sections.size() <= 100
+        && request.resource.data.updatedAt is string;
+      allow list, delete: if false;
+    }
     match /crmEmailRules/{ruleId} {
       allow read: if manager();
       allow create, update: if manager()

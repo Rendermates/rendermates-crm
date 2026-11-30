@@ -1,0 +1,23 @@
+.playbook{font:14px system-ui,sans-serif;color:#0f172a;min-width:0}
+.playbook button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 13px system-ui;cursor:pointer;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155}
+.playbook button:hover{background:#f1f5f9}.playbook button:disabled{opacity:.45;cursor:default}
+.playbook button.primary{background:#0284c7;color:#fff;border-color:#0284c7}.playbook button.danger,.playbook-dialog button.danger{color:#dc2626}
+.playbook-heading h2{display:flex;gap:10px;align-items:center;margin:0 0 7px;font-size:22px}.playbook-heading p{margin:0 0 22px;color:#64748b;line-height:1.6}
+.playbook-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.playbook-search{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:0 12px;flex:1;min-width:210px;color:#64748b}
+.playbook-search input{border:0;background:transparent;padding:12px 0;width:100%;min-width:0;font:14px system-ui;color:#0f172a;outline:none}.playbook-search:focus-within{outline:2px solid #0284c7;outline-offset:2px}
+.playbook-filters{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0}.playbook-filters button{border-radius:24px;padding:7px 14px;font-size:12px}.playbook-filters button[aria-pressed=true]{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
+.playbook-status{min-height:24px;padding:8px 0;color:#0f766e;font-size:12px}
+.playbook-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:14px;box-shadow:0 2px 6px #16304405;overflow:hidden}
+.playbook-section-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;flex-wrap:wrap}
+.playbook button.playbook-disclosure{justify-content:flex-start;flex:1;text-align:left;border:0;padding:0;background:transparent;min-width:160px;gap:10px;overflow-wrap:anywhere}.playbook-disclosure>svg{flex-shrink:0}.playbook-disclosure strong{font-size:15px}
+.playbook-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:11px;font-weight:400;color:#64748b}
+.playbook-badge{display:inline-block;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:800;background:#f1f5f9;color:#475569}.playbook-badge.category-pricing{background:#e0f2fe;color:#0369a1}.playbook-badge.category-competitors{background:#ede9fe;color:#6d28d9}.playbook-badge.category-suppliers{background:#d1fae5;color:#047857}
+.playbook-icon-actions{display:flex;gap:4px}.playbook-icon-actions button{padding:7px;border-color:transparent}
+.playbook-section-content{padding:20px;border-top:1px solid #f1f5f9}.playbook-section-content[hidden]{display:none}
+.playbook-table-scroll{overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;overscroll-behavior-x:contain}
+.playbook table{border-collapse:collapse;width:100%;min-width:850px;text-align:left;font-size:13px}.playbook th{background:#f8fafc;color:#64748b;font-size:12px}.playbook th,.playbook td{padding:14px 16px;border-bottom:1px solid #f1f5f9;overflow-wrap:anywhere;min-width:90px}.playbook td:first-child{min-width:160px;font-weight:600}.playbook-row-notes{white-space:pre-wrap;min-width:180px!important;max-width:350px}
+.playbook-row-actions{display:flex;gap:6px}.playbook-row-actions button{padding:6px 9px;font-size:12px}.playbook button.playbook-add-row{margin-top:14px;color:#0284c7}
+.playbook-notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;margin-bottom:18px;min-height:35px}.playbook-empty{padding:30px!important;text-align:center;color:#64748b}
+.playbook-dialog{border:0;box-shadow:0 20px 80px #0f172a55}.playbook-dialog::backdrop{background:#12293880}.playbook-dialog h2{font-size:20px;margin:0 0 15px}.playbook-dialog fieldset{border:0;margin:0;padding:0}.playbook-dialog .crm-section-heading{margin-bottom:12px}
+@media(max-width:600px){.playbook-controls{align-items:stretch}.playbook-search{flex-basis:100%}.playbook-controls>button{flex:1}.playbook-section-header{padding:14px;gap:10px}.playbook-icon-actions{margin-left:auto}.playbook-section-content{padding:12px}.playbook-meta{gap:6px}.playbook-dialog{width:calc(100% - 64px);padding:20px}.playbook-heading h2{font-size:20px}}

@@ -37,6 +37,7 @@ Financial `claims`, `extras`, contract values, work dates, attachments, website 
 | `jobs/{id}/messages/{id}` | Incoming website text or clearly marked manual incoming/team entries; append-only in browser |
 | `jobs/{id}/activity/{id}` | Profile/stage changes and backend delivery records; append-only |
 | `crmTasks/{id}` | `title`, `jobId`, `assignedTo`, UTC `dueAt`, `status`, `createdBy`, timestamps |
+| `crmPlaybook/main` | Ordered `sections` array, section/row IDs, pricing rows, plain-text notes and ISO timestamps; admins/managers only |
 | `crmEmailRules/{id}` | Name, consent category, trigger, trigger parameters, subject/body, enabled flag |
 | `crmEmailOutbox/{deterministicId}` | Job/rule references, recipient hash, occurrence, state and delivery timestamps; server writes only |
 | `_crmAccess/{email}` | Enabled membership and `admin` / `manager` / `sales` role; server writes only |
@@ -72,6 +73,22 @@ Financial `claims`, `extras`, contract values, work dates, attachments, website 
 9. After approval, set the server-only gate to true and monitor `sent`, `cancelled`, `dry_run`, `needs_review`, function errors, scheduler execution and Gmail quota. For rollback, turn the gate OFF and pause the new schedulers first. Preserve the working website intake and calendar sync.
 
 ## Local validation
+
+### Playbook publication
+
+The main dashboard's Playbook follows Receipts Forecast. Its shared data is separate from jobs, claims, Extras, Back Cost, messages and email automation. Only enabled admins and managers can see or change it; sales users and anonymous clients cannot access the document.
+
+After publication approval, deploy the reviewed Firestore rules **before** publishing the frontend:
+
+```sh
+firebase deploy --project rendermates-crm --config firebase.security.json --only firestore:rules
+```
+
+Use an authorized deployment environment. This command deploys only rules, not functions, schedulers, hosting or email settings. A Vercel deployment alone does not publish database rules. Without those rules, Playbook shows a load error rather than falling back to local-only storage.
+
+On the first successful authorized visit, a transaction creates four clearly labelled starter sections only if `crmPlaybook/main` does not exist. Deleting all sections saves an empty array and does not restore the examples. Every change is saved transactionally; stale section editors are rejected rather than overwriting another device's changes. The document supports up to 100 sections and remains subject to Firestore's document-size limit.
+
+Verify create/edit/delete confirmation, row rates, multiline notes with Save/Cancel, search and category filters, ordering after reload, and denial for a sales user. Use fictional data in the isolated preview or emulator; do not edit real pricing or customer records as test fixtures.
 
 Install dependencies at the root and in `functions`, `crm-automation`, and `security` with `npm ci` in each directory. Use Node 22 for the app/runtime unit checks and Node 24 with Java 21 for Firebase security tooling.
 
